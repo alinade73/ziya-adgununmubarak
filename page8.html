@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ziya & Me — Friendship Wrapped</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="wrapped-container" id="wrapped-container">
+
+    <div class="wrapped-progress-bars" id="progress-bars"></div>
+    <div class="wrapped-slides" id="wrapped-slides"></div>
+
+    <div class="wrapped-tap-left" id="tap-left"></div>
+    <div class="wrapped-tap-right" id="tap-right"></div>
+
+    <a href="index.html" class="wrapped-exit">✕</a>
+
+  </div>
+
+  <script>
+    const bgColors = ['#2b2a27', '#c9a24b', '#8a8578', '#a33b3b', '#3b5c6b', '#6b4c3b'];
+
+    const slideData = [
+      { title: "ZIYA & ME", subtitle: "FRIENDSHIP WRAPPED" },
+      { number: "DAYS_PLACEHOLDER", text: "Bir-birimizə dözürük.<br>Düzünü desək, bu özü artıq böyük uğurdur." },
+      { number: "∞ MESAJ", text: "Instagram-da göndərilib.<br>Saymaq üçün həddindən artıq çoxdur." },
+      { number: "İyul", text: "Ən çox danışdığımız ay.<br>Görünür, həqiqətən də edəcək daha yaxşı bir şeyimiz yox idi." },
+      { number: "3 LƏQƏB", list: ["Drama Queen", "Yaya", "Yayayyayayaya"], text: "Görünür, normal ləqəb tapmağa çalışmaqdan çoxdan vaz keçmişik." },
+      { number: "2 SAAT QURŞAĞI", text: "Və buna baxmayaraq, sən yenə də məni oyatmağın bir yolunu tapırsan." },
+      { number: "7 DƏFƏ", text: "Gec cavablarına görə məni yuxudan oyatmısan.<br>Çox sağ ol, Ziya." },
+      { number: "🏆", subtitle: "CAVAB VERMƏ SÜRƏTİ MÜKAFATI", text: "Təbriklər, Ziya!<br>Sən tamamilə heç nə qazandın." },
+      { number: "14 DƏQİQƏ", text: "Minecraft-da heç birimizin ölmədən qala bildiyi rekord müddət.<br>Tarixi nailiyyət." },
+      { number: "3 984 KM", text: "Bizi bir-birimizdən ayırır.<br>Allaha şükür. Real həyatda səninlə dost ola bilməzdim." },
+      { number: "0 REAL GÖRÜŞ", text: "Yəqin ki, dostluğumuzun hələ də davam etməsinin əsas səbəbi budur." },
+      { number: "4 DİL", text: "Birlikdə istifadə etmişik.<br>Və buna baxmayaraq, hələ də bir-birimizi başa düşməməyi bacarırıq." },
+      { number: "86% UYĞUNLUQ", text: "Spotify-da.<br>Qalan 14% yəqin ki, sənin günahındır." },
+      { number: "🎵", subtitle: "DOSTLUĞUMUZUN MAHNISI", text: "Miau Miau — Yağmur" },
+      { number: "TOP 5", subtitle: "MAHNI", list: ["1. Miau Miau — Yağmur", "2. Cherry — Lana Del Rey", "3. Dilerim Ki — Dktt", "4. Creep — Radiohead", "5. The Fate of Ophelia — Taylor Swift"] },
+      { number: "DAYS_PLACEHOLDER PEŞMANÇILIQ", text: "Səninlə tanış olduğuma peşman olduğum dəfələrin sayı: DAYS_PLACEHOLDER.<br>Bir-birimizi tanıdığımız günlərin sayı: DAYS_PLACEHOLDER.<br>Təsadüf? Məncə yox." },
+      { number: "0 NƏFƏR", text: "Səni əvəz edə bilər.<br>Təəssüf ki." },
+      { number: "99,9%", text: "EHTİMAL<br>Gələn il də dost olacağıq.<br>0,1% ehtimal var ki, səni o qədər bezdirərəm ki, axırda təslim olarsan." }
+    ];
+    // Calcul automatique du nombre de jours depuis notre rencontre
+    const meetingDate = new Date("2025-08-27");
+    const today = new Date();
+    const daysTogether = Math.floor((today - meetingDate) / (1000 * 60 * 60 * 24));
+    const slidesContainer = document.getElementById('wrapped-slides');
+    slideData.forEach(data => {
+      if (data.number) data.number = data.number.replace(/DAYS_PLACEHOLDER/g, daysTogether);
+      if (data.text) data.text = data.text.replace(/DAYS_PLACEHOLDER/g, daysTogether);
+    });
+    const progressContainer = document.getElementById('progress-bars');
+    const container = document.getElementById('wrapped-container');
+    const tapLeft = document.getElementById('tap-left');
+    const tapRight = document.getElementById('tap-right');
+
+    // Génère les slides
+    slideData.forEach((data, i) => {
+      const slide = document.createElement('div');
+      slide.className = 'wrapped-slide';
+      slide.dataset.bg = bgColors[i % bgColors.length];
+
+      let html = '';
+
+      if (data.title) {
+        html += `<h1 class="wrapped-title">${data.title}</h1>`;
+        html += `<p class="wrapped-label">${data.subtitle}</p>`;
+      } else {
+        if (data.subtitle) html += `<p class="wrapped-label">${data.subtitle}</p>`;
+        html += `<h1 class="wrapped-number">${data.number}</h1>`;
+        if (data.list) {
+          html += `<div class="wrapped-list">`;
+          data.list.forEach(item => {
+            html += `<p class="wrapped-list-item">${item}</p>`;
+          });
+          html += `</div>`;
+        }
+        if (data.text) html += `<p class="wrapped-text">${data.text}</p>`;
+      }
+
+      slide.innerHTML = html;
+      slidesContainer.appendChild(slide);
+    });
+
+    const slides = document.querySelectorAll('.wrapped-slide');
+
+    let current = 0;
+    const slideDuration = 4500;
+    let startTime;
+    let elapsed = 0;
+    let paused = false;
+
+    slides.forEach(() => {
+      const bar = document.createElement('div');
+      bar.className = 'progress-bar';
+      bar.innerHTML = '<div class="progress-fill"></div>';
+      progressContainer.appendChild(bar);
+    });
+    const fills = document.querySelectorAll('.progress-fill');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      container.style.background = slides[index].dataset.bg;
+
+      fills.forEach((fill, i) => {
+        fill.style.transition = 'none';
+        fill.style.width = i < index ? '100%' : '0%';
+      });
+
+      elapsed = 0;
+      startTime = Date.now();
+    }
+
+    function animateProgress() {
+      if (paused) return;
+      const now = Date.now();
+      elapsed = now - startTime;
+      const percent = Math.min((elapsed / slideDuration) * 100, 100);
+      fills[current].style.transition = 'none';
+      fills[current].style.width = percent + '%';
+
+      if (percent >= 100) {
+        nextSlide();
+      } else {
+        requestAnimationFrame(animateProgress);
+      }
+    }
+
+    function nextSlide() {
+      if (current < slides.length - 1) {
+        current++;
+        showSlide(current);
+        requestAnimationFrame(animateProgress);
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
+
+    function prevSlide() {
+      if (current > 0) {
+        current--;
+        showSlide(current);
+        requestAnimationFrame(animateProgress);
+      }
+    }
+
+    tapRight.addEventListener('click', nextSlide);
+    tapLeft.addEventListener('click', prevSlide);
+
+    container.addEventListener('mousedown', () => { paused = true; });
+    container.addEventListener('touchstart', () => { paused = true; });
+    container.addEventListener('mouseup', () => {
+      paused = false;
+      startTime = Date.now() - elapsed;
+      requestAnimationFrame(animateProgress);
+    });
+    container.addEventListener('touchend', () => {
+      paused = false;
+      startTime = Date.now() - elapsed;
+      requestAnimationFrame(animateProgress);
+    });
+
+    showSlide(0);
+    requestAnimationFrame(animateProgress);
+  </script>
+  <script>localStorage.setItem('visited_page8', 'true');</script>
+</body>
+</html>

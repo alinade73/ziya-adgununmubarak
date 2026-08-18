@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joyeux anniversaire Ziya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="start-overlay">
+    <button id="start-btn">Bura klikləyin 🎂</button>
+  </div>
+
+  <main class="page">
+    <p class="eyebrow">Ad günün mübarək</p>
+
+    <h1 class="name">
+      Ziya <span class="lastname">Əbilov</span>
+    </h1>
+
+    <div class="divider"></div>
+
+    <nav class="links">
+      <a href="page1.html" class="btn">Əslində Ziya kimdir?</a>
+      <a href="page2.html" class="btn">Səndə heyran olduğum şeylər</a>
+      <a href="page3.html" class="btn">Sənin pleylistin</a>
+      <a href="page4.html" class="btn">Xatirələrimiz</a>
+      <a href="page6.html" class="btn">Gələcək xatirələrimiz</a>
+      <a href="page5.html" class="btn">Sənin üçün xüsusi bir mesaj</a>
+      <a href="page10.html" class="btn unlock-btn" id="unlock-btn" style="display: none;">🎁 Sürpriz açıldı</a>
+      <p class="unlock-hint" id="unlock-hint">Hər şeyi kəşf et, sürpriz aça bilərsən 🔒</p>
+    </nav>
+  </main>
+
+  <canvas id="confetti-canvas"></canvas>
+  <script src="confetti.js"></script>
+  <div id="final-message">Ad günün mübarək Ziya 🎉</div>
+
+  <audio id="bg-music" src="musique-fond.mp3"></audio>
+
+  <script>
+    const music = document.getElementById('bg-music');
+    const overlay = document.getElementById('start-overlay');
+    const startBtn = document.getElementById('start-btn');
+    const finalMessage = document.getElementById('final-message');
+
+    if (sessionStorage.getItem('siteStarted') === 'true') {
+      overlay.style.display = 'none';
+    }
+
+    startBtn.addEventListener('click', () => {
+      sessionStorage.setItem('siteStarted', 'true');
+
+      music.play();
+      startConfetti();
+      overlay.style.opacity = '0';
+
+      setTimeout(() => {
+        overlay.style.display = 'none';
+      }, 500);
+
+      setTimeout(() => {
+        finalMessage.style.opacity = '1';
+
+        setTimeout(() => {
+          finalMessage.style.opacity = '0';
+        }, 2000);
+
+      }, window.confettiDuration);
+    });
+  </script>
+
+  <script>
+    const requiredPages = ['page1','page2','page3','page4','page5','page6','page7','page8',];
+    const allVisited = requiredPages.every(p => localStorage.getItem('visited_' + p) === 'true');
+
+    if (allVisited) {
+      document.getElementById('unlock-btn').style.display = 'block';
+      document.getElementById('unlock-hint').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

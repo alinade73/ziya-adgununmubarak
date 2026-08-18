@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xatirələrimiz</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="message-page">
+
+    <div class="message-box timeline-box">
+
+      <h2>Xatirələrimiz</h2>
+
+      <div class="timeline" id="timeline"></div>
+
+
+      <!-- ==========================================
+           ALBUM PHOTO
+           ========================================== -->
+
+      <h3 class="album-title">
+        Kiçik foto albomumuz 📸
+      </h3>
+
+
+      <div class="photo-book-area">
+
+
+        <!-- LIVRE FERMÉ -->
+
+        <div class="closed-book" id="closed-book">
+
+          <div class="book-cover" id="book-cover">
+
+            <div class="cover-border">
+
+              <span class="cover-small">
+                OUR MEMORIES
+              </span>
+
+              <h3>Ziya & Alina</h3>
+
+              <div class="cover-divider"></div>
+
+              <span class="cover-symbol">
+                ✦ ♡ ✦
+              </span>
+
+              <p>
+                A little book of us
+              </p>
+
+            </div>
+
+
+            <span class="open-hint">
+              Kitabı açmaq üçün kliklə
+            </span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- LIVRE OUVERT -->
+
+        <div
+          class="opened-book-wrapper"
+          id="opened-book-wrapper"
+        >
+
+
+          <!-- FLÈCHE GAUCHE -->
+
+          <button
+            class="album-arrow album-prev"
+            id="album-prev"
+          >
+            ‹
+          </button>
+
+
+
+          <div
+            class="opened-book"
+            id="album-page"
+          >
+
+
+            <!-- PAGE GAUCHE : PHOTO -->
+
+            <div class="book-inner-page book-inner-left">
+
+              <span class="corner-decoration corner-top-left">
+                ✦
+              </span>
+
+
+              <div class="book-photo">
+
+                <div class="photo-tape"></div>
+
+                <img
+                  src=""
+                  alt=""
+                  class="album-img"
+                  id="album-img"
+                >
+
+              </div>
+
+            </div>
+
+
+
+            <!-- RELIURE CENTRALE -->
+
+            <div class="book-center">
+
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+
+            </div>
+
+
+
+            <!-- PAGE DROITE : TEXTE -->
+
+            <div class="book-inner-page book-inner-right">
+
+              <span class="quote-mark">
+                “
+              </span>
+
+
+              <div class="album-caption-wrapper">
+
+                <p
+                  class="album-caption"
+                  id="album-caption"
+                ></p>
+
+              </div>
+
+
+              <span class="page-heart">
+                ♡
+              </span>
+
+
+              <p
+                class="album-count"
+                id="album-count"
+              ></p>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- FLÈCHE DROITE -->
+
+          <button
+            class="album-arrow album-next"
+            id="album-next"
+          >
+            ›
+          </button>
+
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ==========================================
+           RETOUR — TOUT EN BAS
+           ========================================== -->
+
+      <div class="geri-bottom">
+
+        <a
+          href="index.html"
+          class="back-link"
+        >
+          ← Geri
+        </a>
+
+      </div>
+
+
+    </div>
+
+  </main>
+
+
+
+  <!-- ==========================================
+       TIMELINE
+       ========================================== -->
+
+  <script>
+
+    const memories = [
+
+      {
+        date: "Başlanğıc",
+        text: `Səninlə 358 gün, yəni 11 ay 24 gün keçirdikdən sonra, birlikdə həqiqətən çox vaxt "boşa xərcləmişik" (yəni... sən mənimlə danışmağa razı olanda). İlk dəfə danışanda və adının Ziya olduğunu deyəndə, mən sənin qız olduğunu düşünmüşdüm. Qəribə görünməmək üçün cinsini soruşmaq istəmədim.`,
+        image: "images/souvenir1.jpg"
+      },
+
+      {
+        date: "29 avqust 2025",
+        text: `Birlikdə Minecraft oynadıq. (Yaxşı, cəmi iki gün gözlədim ki, həqiqətən oğlan olub-olmadığını öyrənim.) Etiraf edirəm ki, bir az darıxmışdıq… əsasən də mənim ucbatımdan, çünki doğrudan da ingiliscə danışa bilmirəm. Amma Warden-i heç vaxt unutmayacağam`,
+        image: "images/souvenir2.jpg"
+      },
+
+      {
+        date: "2007 yalanı",
+        text: `Sənin mənə doğum ilini 2007 deyərək yalan danışdığını çox yaxşı xatırlayıram. Amma etiraf edirəm ki, münasibətimizin əvvəlində sənə bir az maraqla yanaşırdım, çünki elektrik gitarasında çalmağı bacarırsan.`,
+        image: "images/souvenir3.jpg"
+      },
+
+      {
+        date: "Lana Del Rey",
+        text: `Lana Del Rey dinləməyə də yalnız ona görə başladım ki, sən başqa insanlarla yox, yalnız mənimlə danışasan. Məni tanıyırsan, mən qısqancam. Amma sonda onun musiqisini həqiqətən çox sevməyə başladım, ona görə də təşəkkür edirəm.`,
+        image: "images/souvenir5.jpg"
+      },
+
+      {
+        date: "Arcane",
+        text: `Sən də bilirsən ki, mən əsl stalkerəm. Ona görə də sənin Arcane fanatı olduğunu görəndə, bir il əvvəl ilk seriyada saxladığım seriala yenidən başladım.`,
+        image: "images/souvenir6.jpg"
+      },
+
+      {
+        date: "Gürcüstan səfəri",
+        text: `Mən məktəbdə dərslərə qayıdarkən, sən rahat-rahat Gürcüstanda idin... və ilk dəfə donuz əti yedin.`,
+        image: "images/souvenir7.jpg"
+      },
+
+      {
+        date: "5 sentyabr",
+        text: `TikTok repostlarından birində məni ilk dəfə qeyd etdiyin günü hələ də xatırlayıram. O qədər sevinmişdim ki, onu bütün dostlarıma göstərmişdim.`,
+        image: "images/souvenir8.jpg"
+      },
+
+      {
+        date: "17 sentyabr",
+        text:  `Mənə "A Father's New Year Gift" adlı hekayəni göndərdin. Əlbəttə ki, mən onu heç vaxt oxumadım`,
+        image: "images/souvenir9.jpg"
+      },
+
+      {
+        date: "25 sentyabr",
+        text: `Nəhayət mənə elektrik gitaranı göstərdin. Doğrudan da vuruldum, çox gözəldir.`,
+        image: "images/souvenir10.jpg"
+      },
+
+      {
+        date: "Yuxularım",
+        text: `Sənin haqqında gördüyüm iki yuxunu heç vaxt unutmayacağam. Birinci yuxuda sən çox makiyajlı trans qız idin. İkinci yuxuda isə sadəcə qız idin. Söz verirəm, beynimin niyə belə işlədiyini heç özüm də bilmirəm.`,
+        image: "images/souvenir11.jpg"
+      },
+
+      {
+        date: "3 oktyabr",
+        text: `Mənə Taylor Swift-in yeni albomundan mahnılar tövsiyə etdin. Sənin sayəndə The Fate of Ophelia mahnısını çox məşhur olmamışdan əvvəl dinlədim, buna görə təşəkkür edirəm.`,
+        image: "images/souvenir12.jpg"
+      },
+
+      {
+        date: "13 oktyabr",
+        text: `Mənə demişdin ki, iki həftə Instagram istifadə etməyəcəksən. Nəticə? Cəmi doqquz gün dözdün.`,
+        image: "images/souvenir13.jpg"
+      },
+
+      {
+        date: "1 noyabr",
+        text: `Mən sənin həqiqətən necə göründüyünü bilməzdən əvvəl sənə minlərlə sual verdiyim dövr idi.`,
+        image: "images/souvenir14.jpg"
+      },
+
+      {
+        date: "5 noyabr",
+        text: `Mənə yenə də təşəkkür etməlisən, çünki sənə hədiyyə etdiyim Lana Del Rey kitabını mən almışdım. Hələ də məndədir, istəsən gəlib götürə bilərsən.`,
+        image: "images/souvenir15.jpg"
+      },
+
+      {
+        date: "13 noyabr",
+        text: `Mənə bütün kainatın ən yaxşı təqdimatını edəcəyini, hamının şoka düşəcəyini dediyin məşhur gün. Sonra isə iki həftə keçəndən sonra mənə dedin: "Yox, boş ver, onlar başa düşmədilər."`,
+        image: "images/souvenir16.jpg"
+      },
+
+      {
+        date: "3 dekabr",
+        text: `Spotify müqayisəmizi xatırlayırsan? Və xüsusilə də məni storində paylaşdığın günü? (PS: məni storində paylaşanda həddindən artıq sevinmişdim.)`,
+        image: "images/souvenir17.jpg"
+      },
+
+      {
+        date: "4 dekabr",
+        text: `Mənə dəli deyirlər, amma şəxsən mən buna hələ də inanmaqdan imtina edirəm.`,
+        image: "images/souvenir46.jpg"
+      },
+
+      {
+        date: "13 dekabr",
+        text: `Mənə dedin ki, Junior Eurovision-da Azərbaycan və Polşaya səs vermisən. Mən isə çox kədərlənmişdim, çünki heç Fransaya səs verməmişdin.`,
+        image: "images/souvenir18.jpg"
+      },
+
+      {
+        date: "3 yanvar",
+        text: `İlin 365 günündən 127 gününü 2025-ci ildə birlikdə keçirmişik. Səni hətta 2025-ci il fotoalbomuma da əlavə etdim.`,
+        image: "images/souvenir19.jpg"
+      },
+
+      {
+        date: "7 yanvar",
+        text: `Tamamilə gözlənilməz şəkildə üzünü göstərdin (of course, you're handsome). Mən həqiqətən şoka düşmüşdüm, amma bunu profil şəklin etdiyinə də çox sevinmişdim.`,
+        image: "images/souvenir20.jpg"
+      },
+
+      {
+        date: "10 yanvar",
+        text: `Mənim ad günüm idi. Mən heç bir hədiyyə almadım, halbuki sadəcə mənə bir mahnı oxumağını istəyirdim. Sonra isə mənə izah etdin ki, bir hədiyyə hazırlamısan, amma onu mənə gələn il verməyi üstün tutursan. Unutma ki, artıq mənə bir neçə hədiyyə borclusan.`,
+        image: "images/souvenir21.jpg"
+      },
+
+      {
+        date: "7 fevral",
+        text: `BHODS teatr layihəndə iştirak edən müxtəlif insanları paylaşdın. Mən də səni storimdə repost etdim və dostlarının təəccüblənməsi üçün fransızca bir şərh əlavə etdim.`,
+        image: "images/souvenir22.jpg"
+      },
+
+      {
+        date: "Kömək istədiyim anlar",
+        text: `Səndən kömək istədiyim bütün vaxtlar və sən mənə heç vaxt kömək etmədiyin anlar... Xoşbəxtlikdən ən yaxşı dostlarımı asanlıqla bağışlayıram.`,
+        image: "images/souvenir23.jpg"
+      },
+
+      {
+        date: "14 fevral",
+        text: `Mən bu qədər mükəmməl insan olduğum üçün səni şəxsi hesabıma qəbul etdim. Bu da mənim Sevgililər Günü hədiyyəm idi.`,
+        image: "images/souvenir25.jpg"
+      },
+
+      {
+        date: "Fevral",
+        text: `Ulduzumu divarımdan asdım (sən, LPB). Onu öz gözlərinlə görəcəyin günü səbirsizliklə gözləyirəm.`,
+        image: "images/souvenir26.jpg"
+      },
+
+      {
+        date: "Instagram zarafatı",
+        text: `Mənə bir Instagram hesabı göndərib bunun guya mənim hesabım olduğunu demişdin… Halbuki əslində bu, eskort qadının hesabı idi. Mən onu sinif yoldaşlarıma göstərmişdim və səndən başqa hamımız gülmüşdük`,
+        image: "images/souvenir27.jpg"
+      },
+
+      {
+        date: "11 aprel",
+        text: `Biz zəng etdik. Ondan bir az əvvəl mənə həmin gecə yatmayacağını demişdin. Amma zəng zamanı çox tez fikrini dəyişdin və zəngi bağladın. Mən hələ də bunu necə qəbul etməli olduğumu bilmirəm`,
+        image: "images/souvenir29.jpg"
+      },
+
+      {
+        date: "20 aprel",
+        text: ` Səni hətta ingilis dili qiymətləndirməmə də daxil etdim, çünki ən yaxşı dostumla aramdakı söhbəti yazmalı idim. (Kiçik bir əhvalat: ən yaxşı rəfiqəm öz yazısında məni qeyd etmişdi, mən isə onun əvəzinə internetdəki bir qocanı yazdığıma görə özümü günahkar hiss etdim.)`,
+        image: "images/souvenir30.webp"
+      },
+
+      {
+        date: "24 aprel",
+        text: `Şəxsi hesabımda "İnsan birlikdə olduğu insanlara bənzəyir" trendini etdim. Sonsuz mehribanlığımı göstərərək səni də ora əlavə etdim.`,
+        image: "images/souvenir31.jpg"
+      },
+
+      {
+        date: "26 aprel",
+        text: `Mənə birlikdə bir trend edəcəyimizi demişdin... Amma onu heç vaxt etmədik. Təbii ki, yenə də sənin ucbatından, çünki "telefonun işləmirdi".`,
+        image: "images/souvenir32.jpg"
+      },
+
+      {
+        date: "2 may",
+        text: `Sənin sözlərini sitat gətirirəm: "You really have problems." Mən də elə həmin gün özümə 007 Lana Del Rey Coca-Cola xüsusi buraxılışını alaraq səndən "qisas aldım".`,
+        image: "images/souvenir33.jpg"
+      },
+
+      {
+        date: "8 may",
+        text: `Mənə fizika fənnindən 100 bal aldığını dedin. Narahat olma, mən bu xəbəri çox yaxşı yaydım — axırda hamı bundan xəbər tutmuşdu.`,
+        image: "images/souvenir34.jpg"
+      },
+
+      {
+        date: "26-31 may",
+        text: `Birlikdə Minecraft oynadıq... Ciddi deyirəm, özünə ayrıca dünya yarat. Amma düzünü desəm, birlikdə oynadığımız vaxtlar yenə də gözəl idi.`,
+        image: "images/souvenir35.jpg"
+      },
+
+      {
+        date: "20 iyun",
+        text: `Mənim ilimin ən kədərli günlərindən biri idi. Mənə dedin ki, məni çinlilərlə əvəz edəcəksən. Özümü həyatımda heç vaxt bu qədər xəyanətə uğramış hiss etməmişdim.`,
+        image: "images/souvenir36.jpg"
+      },
+
+      {
+        date: "23 iyun",
+        text: `Ziya ən yaxşı rəfiqəmin Tomodachi Life oyunundakı dünyasına qoşuldu. Oyunda dost olmağımız üç gün çəkdi, halbuki normalda bu, iki saatdan da az vaxt aparır.`,
+        image: "images/souvenir37.jpg"
+      },
+
+      {
+        date: "29 iyun",
+        text: `ziya_yaya!! Buna görə səni hələ də çox sevirəm. Hətta səni şəxsi hesabımda da təqlid etdim. Biz doğrudan da çox uyğun gələn BFF-lərik.`,
+        image: "images/souvenir38.jpg"
+      },
+
+      {
+        date: "2 iyul",
+        text: `TikTok-da 300 günlük streakə çatdıq. Fərq etdim ki, bir-birimizə göndərdiyimiz mesajların sayı sənin digər dostlarınla yazışmalarından daha çoxdur.`,
+        image: "images/souvenir39.jpg"
+      },
+
+      {
+        date: "10 iyul",
+        text: `17 yaş yarımlıq ad günüm münasibətilə mənə nəhayət videozəngi qəbul edərək hədiyyə verdin. Elə həmin gün sən mənim sənə sayt hazırladığımı da başa düşdün.`,
+        image: "images/souvenir40.jpg"
+      },
+
+      {
+        date: "15 iyul",
+        text: `Mən sadəcə sənin ad günün üçün sevincli və həyəcanlı idim, sən isə məni "fucking crazy" adlandırırdın. Bir az sakitləş.`,
+        image: "images/souvenir41.jpg"
+      },
+
+      {
+        date: "16 iyul",
+        text: `Mən sənin üçün dünyanın ən gözəl rəsmini çəkdim, sən də mənə bütün zamanların ən yaxşı dostu olduğumu və həqiqətən çox təsirləndiyini dedin. Heç də az şişirtmədin… amma yalan deməyəcəyəm, bu məni sevindirdi.`,
+        image: "images/souvenir42.jpg"
+      },
+
+      {
+        date: "23 iyul",
+        text: `Emirdən mənim haqqımda danışıb-danışmadığını soruşurdum, amma görünür, yox. Ay oğlan, bilmirəm, heç olmasa bütün zamanların ən yaxşı dostundan, dünyanın ən yaxşı insanından bir az danış da.`,
+        image: "images/souvenir43.jpg"
+      },
+
+      {
+        date: "24 iyul",
+        text: `Ümid edirəm ki, Oxford-a qəbul olacaqsan, heç olmasa nəhayət mənim haqqımda o məşhur bloqu əldə etmək üçün. Amma bundan başqa, mənim həqiqətən istədiyim tək şey səninlə eyni universitetdə olmaqdır.`,
+        image: "images/souvenir44.jpg"
+      },
+
+      {
+        date: "25 iyul",
+        text: `Düşünürəm ki, həmin gün məni bundan daha xoşbəxt edə bilməzdin. İlk dəfə mənim üçün mahnı oxudun və mən sözün əsl mənasında cənnətdə idim. Bütün bu aylar gözlədikdən sonra, nəhayət sənin mahnı oxuduğunu eşidə bildim.`,
+        image: "images/souvenir45.jpg"
+      },
+
+      {
+        date: "31 iyul",
+        text: `Minecraft-da ən nadir canlılardan biri olan çəhrayı qoyunu tapdım. Bu inanılmaz kəşfə görə mənə təşəkkür edə bilərsən. Yaxşı… düşünürəm ki, artıq bu serverdə bir daha oynamayacağıq, çünki sən çox axmaq bir şəkildə öldün. Üstəlik, mən səni mütləq qar topları ilə öldürmək istəyirdim.`,
+        image: "images/souvenir50.jpg"
+      },
+
+      {
+        date: "1 avqust",
+        text: `Mən sənin paparatsin oldum. Ulduzumun təxminən 15 000 şəklini çəkdim. Düzünü desəm, mənə təşəkkür etməlisən, çünki həyatının ən gözəl fotosessiyasını sənə mən etdim.`,
+        image: "images/souvenir47.jpg"
+      }, 
+
+      {
+        date:"10 avqust",
+        text:'Yəqin ki, ən böyük peşmanlığımız',
+        image:"images/souvenir48.jpg",
+      }
+
+    ];
+
+
+
+    const timeline =
+      document.getElementById('timeline');
+
+
+    memories.forEach((memory, index) => {
+
+      const side =
+        index % 2 === 0
+          ? 'left'
+          : 'right';
+
+
+      const item =
+        document.createElement('div');
+
+
+      item.className =
+        `timeline-item timeline-${side}`;
+
+
+      item.innerHTML = `
+
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-content">
+
+          <img
+            src="${memory.image}"
+            alt=""
+            class="timeline-img"
+            onerror="this.style.display='none'"
+          >
+
+          <p class="timeline-date">
+            ${memory.date}
+          </p>
+
+          <p class="timeline-text">
+            ${memory.text}
+          </p>
+
+        </div>
+
+      `;
+
+
+      timeline.appendChild(item);
+
+    });
+
+  </script>
+
+
+
+  <!-- ==========================================
+       ÉLÉMENTS FLOTTANTS
+       ========================================== -->
+
+  <div
+    class="hearts-container"
+    id="hearts-container"
+  ></div>
+
+
+  <div
+    class="floating-container"
+    id="floating-container"
+  ></div>
+
+
+
+  <script>
+
+    const floatingContainer =
+      document.getElementById('floating-container');
+
+
+    const floatingWords = [
+      'BFF',
+      'Alina',
+      'Ziya',
+      '✨'
+    ];
+
+
+    const colors = [
+      '#c9a24b',
+      '#e8b4b8',
+      '#8a8578',
+      '#d4a373',
+      '#b08968',
+      '#a353f5'
+    ];
+
+
+    const itemCount = 25;
+
+
+    for (
+      let i = 0;
+      i < itemCount;
+      i++
+    ) {
+
+      const item =
+        document.createElement('div');
+
+
+      const content =
+        floatingWords[
+          Math.floor(
+            Math.random()
+            * floatingWords.length
+          )
+        ];
+
+
+      const color =
+        colors[
+          Math.floor(
+            Math.random()
+            * colors.length
+          )
+        ];
+
+
+      item.className =
+        content === '✨'
+          ? 'floating-item'
+          : 'floating-item floating-text';
+
+
+      item.textContent =
+        content;
+
+
+      item.style.left =
+        Math.random() * 100 + '%';
+
+
+      item.style.animationDuration =
+        Math.random() * 8 + 10 + 's';
+
+
+      item.style.animationDelay =
+        Math.random() * 10 + 's';
+
+
+      item.style.fontSize =
+        Math.random() * 10 + 14 + 'px';
+
+
+      item.style.color =
+        color;
+
+
+      floatingContainer.appendChild(item);
+
+    }
+
+  </script>
+
+
+
+  <script>
+
+    localStorage.setItem(
+      'visited_page4',
+      'true'
+    );
+
+  </script>
+
+
+
+  <!-- ==========================================
+       PHOTOS DU CARNET
+       ========================================== -->
+
+  <script>
+
+    const albumPhotos = [
+
+      {
+        image: "images/album1.jpg",
+        caption: "Mənə o qədər fansan ki, mənim sözlərimi qeydlərinə yazırsan. PS: bu, mənim ən sevdiyim profil şəklim idi."
+      },
+
+      {
+        image: "images/album2.jpg",
+        caption: "AMK Warden."
+      },
+
+      {
+        image: "images/album3.jpg",
+        caption: "Mənim screenshotum indi 1 milyon dollar dəyərindədir."
+      },
+
+      {
+        image: "images/album4.jpg",
+        caption: "Mənim gizli istedadım."
+      },
+
+      {
+        image: "images/album5.jpg",
+        caption: "Sənin kartını və bank kartını istəyirəm. Axı mən buna layiqəm."
+      },
+
+      {
+        image: "images/album6.jpg",
+        caption: "Sənin üzündən."
+      },
+
+      {
+        image: "images/album7.jpg",
+        caption: "Good boy."
+      },
+
+      {
+        image: "images/album8.jpg",
+        caption: "Mən bunu onsuz da bilirəm."
+      },
+
+      {
+        image: "images/album9.jpg",
+        caption: "Alina tərəfindən məcbur edilən zənglərimiz."
+      },
+
+      {
+        image: "images/album10.jpg",
+        caption: "Sakitləş, oğlan."
+      },
+
+      {
+        image: "images/album11.jpg",
+        caption: "Bəlkə də məndə Covid olduğunu düşünürdün ki, məndən 1 metr uzaqda dayanasan."
+      },
+
+      {
+        image: "images/album12.jpg",
+        caption: "Əminəm ki, məni incitmədən zəngi necə bitirəcəyini düşünürdün."
+      },
+
+      {
+        image: "images/album13.jpg",
+        caption: "Mənimlə daha çox jam et."
+      },
+
+      {
+        image: "images/album14.jpg",
+        caption: "Səni qeydlərimə əlavə etməyi sevirəm udbdjbdzckbz."
+      },
+
+      {
+        image: "images/album15.jpg",
+        caption: "Hətta Minecraft-da da mən paparatsiyəm."
+      },
+
+      {
+        image: "images/album16.jpg",
+        caption: "Səninlə etdiyimiz nadir jam-lərdən biri."
+      },
+
+      {
+        image: "images/album17.jpg",
+        caption: "Zarafat edirəm, həyatda səni heç vaxt aldatmaram."
+      },
+
+      {
+        image: "images/album18.jpg",
+        caption: "Hə, yaxşı seç."
+      },
+
+      {
+        image: "images/album19.jpg",
+        caption: "Maşallah, balaca Yaya."
+      },
+
+      {
+        image: "images/album20.jpg",
+        caption: "💔"
+      },
+
+      {
+        image: "images/album21.jpg",
+        caption: "Ziya sue Ziya."
+      },
+
+      {
+        image: "images/album22.jpg",
+        caption: "Bərbad fikir."
+      },
+
+      {
+        image: "images/album23.jpg",
+        caption: "ZIYOOO."
+      },
+
+      {
+        image: "images/album24.jpg",
+        caption: "Ziyo IRL."
+      },
+
+      {
+        image: "images/album25.jpg",
+        caption: "Sənə sayt hazırladığımı unutdurmaq üçün qurduğum plan işləmədi xeb."
+      },
+
+      {
+        image: "images/album26.jpg",
+        caption: "Təşəkkürlər, Alina."
+      },
+
+      {
+        image: "images/album27.jpg",
+        caption: "Among Us-da ən gözəllər. (Xatırladıram ki, səni mən öldürdüm.)"
+      },
+
+      {
+        image: "images/album28.jpg",
+        caption: "Ən gözəl."
+      },
+
+      {
+        image: "images/album29.jpg",
+        caption: "Əslində Minecraft daha yaxşı idi."
+      },
+
+      {
+        image: "images/album30.jpg",
+        caption: "« My online BFF Alina » — Virtual olmasaydım, sənin ən yaxşı dostun olmazdım?"
+      },
+
+      {
+        image: "images/album31.jpg",
+        caption: "Sən mənim Rihannamsan."
+      },
+
+      {
+        image: "images/album32.jpg",
+        caption: "😝😝"
+      },
+
+      {
+        image: "images/album33.jpg",
+        caption: "Sakitləş, o mənim oğlanımdır."
+      },
+
+      {
+        image: "images/album34.jpg",
+        caption: "Bəli, mən türkəm."
+      }
+
+    ];
+
+
+
+    let albumIndex = 0;
+
+
+    const closedBook =
+      document.getElementById(
+        'closed-book'
+      );
+
+
+    const bookCover =
+      document.getElementById(
+        'book-cover'
+      );
+
+
+    const openedBookWrapper =
+      document.getElementById(
+        'opened-book-wrapper'
+      );
+
+
+    const albumImg =
+      document.getElementById(
+        'album-img'
+      );
+
+
+    const albumCaption =
+      document.getElementById(
+        'album-caption'
+      );
+
+
+    const albumCount =
+      document.getElementById(
+        'album-count'
+      );
+
+
+    const albumPrev =
+      document.getElementById(
+        'album-prev'
+      );
+
+
+    const albumNext =
+      document.getElementById(
+        'album-next'
+      );
+
+
+    const albumPage =
+      document.getElementById(
+        'album-page'
+      );
+
+
+
+    /* ==========================================
+       AFFICHER UNE PHOTO
+       ========================================== */
+
+    function showAlbumPhoto(index) {
+
+      const photo =
+        albumPhotos[index];
+
+
+      albumImg.src =
+        photo.image;
+
+
+      albumImg.alt =
+        `Souvenir ${index + 1}`;
+
+
+      albumCaption.textContent =
+        photo.caption;
+
+
+      albumCount.textContent =
+        `${index + 1} / ${albumPhotos.length}`;
+
+    }
+
+
+
+    /* ==========================================
+       OUVERTURE DU LIVRE
+       ========================================== */
+
+    bookCover.addEventListener(
+      'click',
+      () => {
+
+        closedBook.classList.add(
+          'opening'
+        );
+
+
+        setTimeout(
+          () => {
+
+            closedBook.classList.add(
+              'disappear'
+            );
+
+
+            openedBookWrapper.classList.add(
+              'visible'
+            );
+
+
+            showAlbumPhoto(
+              albumIndex
+            );
+
+
+            requestAnimationFrame(
+              () => {
+
+                openedBookWrapper.classList.add(
+                  'show'
+                );
+
+              }
+            );
+
+          },
+          650
+        );
+
+      }
+    );
+
+
+
+    /* ==========================================
+       CHANGEMENT DE PAGE
+       ========================================== */
+
+    function flipTo(index) {
+
+      albumPage.classList.add(
+        'flipping'
+      );
+
+
+      setTimeout(
+        () => {
+
+          albumIndex =
+            index;
+
+
+          showAlbumPhoto(
+            albumIndex
+          );
+
+
+          albumPage.classList.remove(
+            'flipping'
+          );
+
+        },
+        250
+      );
+
+    }
+
+
+
+    /* ==========================================
+       PRÉCÉDENT
+       ========================================== */
+
+    albumPrev.addEventListener(
+      'click',
+      () => {
+
+        const newIndex =
+          (
+            albumIndex
+            - 1
+            + albumPhotos.length
+          )
+          % albumPhotos.length;
+
+
+        flipTo(
+          newIndex
+        );
+
+      }
+    );
+
+
+
+    /* ==========================================
+       SUIVANT
+       ========================================== */
+
+    albumNext.addEventListener(
+      'click',
+      () => {
+
+        const newIndex =
+          (
+            albumIndex
+            + 1
+          )
+          % albumPhotos.length;
+
+
+        flipTo(
+          newIndex
+        );
+
+      }
+    );
+
+  </script>
+
+
+</body>
+</html>

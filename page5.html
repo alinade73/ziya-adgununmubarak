@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ad günün mübarək</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="letter-page-bg">
+
+    <div class="floating-container" id="floating-container"></div>
+
+    <!-- ===== ÉCRAN ENVELOPPE ===== -->
+    <div class="envelope-scene" id="envelope-scene">
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-peek"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal" id="wax-seal">❤</div>
+      </div>
+      <p class="envelope-hint">Açmaq üçün toxun</p>
+    </div>
+
+    <!-- ===== LA LETTRE ===== -->
+    <div class="letter-card" id="letter-card">
+      <div class="letter-ornament">❦</div>
+      <h2 class="letter-title">Ad günün mübarək,<br>Yaya</h2>
+      <div class="letter-divider-top"></div>
+
+      <p class="letter-p letter-dropcap">Səninlə tanış olduğumuz gündən bəri mənim üçün ən dəyərli insan sənsən. Sənə yalnız xoşbəxtlik, uğur və gözəl yeni tanışlıqlar arzulayıram.</p>
+
+      <p class="letter-p">Birlikdə inanılmaz xatirələr yaşamışıq və ümid edirəm ki, onları heç vaxt unutmayacağıq. Elə buna görə də «Xatirələrimiz» bölməsini yaratdım ki, heç birimiz onları unutmayaq, baxmayaraq ki, təəssüf ki, hamısını ora əlavə edə bilmədim.</p>
+
+      <p class="letter-p">Məni çox vaxt əsəbiləşdirsən də, sən mənim üçün çox dəyərlisən və dostluğumuzu heç vaxt itirmək istəmirəm.</p>
+
+      <p class="letter-p">Ad günün üçün sənə hədiyyə hazırladığıma görə mənə təşəkkür edə bilərsən. Çünki xatırladıram ki, sən mənim ad günümdə mənə ümumiyyətlə heç nə hədiyyə etməmisən. Axı mən dünyanın ən yaxşı ən yaxın dostuyam.</p>
+
+      <p class="letter-p">Doğrudan da istərdim ki, mənim ad günümdə yanımda olasan. Bilirəm ki, bu, yəqin ki, çətin olacaq, amma görərik. <em>(Əgər gəlsən, elektrik gitaranı mütləq unutma. Mən onu səndən daha çox sevirəm.)</em></p>
+
+      <p class="letter-p">Mənə göndərdiyim 15 000 Reels-ə bir-bir cavab verdiyin üçün təşəkkür edirəm, hətta məni çox uzun müddət "seen"də qoysan belə. Düşünürəm ki, səndə ən çox sevdiyim xüsusiyyət də budur: mənim Reels-lərimə cavab verməyin. Bu adi görünə bilər, amma əvvəllər bunu edən insanlar çox az olub və bu məni həqiqətən sevindirir.</p>
+
+      <p class="letter-p">Amma sənə deməli olduğum bir şey də var: bir az daha çox yat. Həqiqətən yuxuya ehtiyacın var. Vampir kimi yaşamağı dayandır.</p>
+
+      <p class="letter-p">Bilirsən, mən çoxlu onlayn dostlarla danışmışam, amma sən fərqlisən. Sən məni heç vaxt mühakimə etməmisən və ya tənqid etməmisən (ən azından mənim bildiyim qədər). Həm də mənim şəxsi hesabımda olmağın üçün özünü həqiqətən çox şanslı hesab edə bilərsən.</p>
+
+      <p class="letter-p">Bilirəm ki, hədiyyəm maddi bir hədiyyə deyil, amma sənə unikal, zaman keçsə də qalacaq bir şey hazırlamaq istəyirdim. Ümid edirəm ki, onu bəyənəcəksən.</p>
+
+      <p class="letter-p">Birlikdə oynadığımız və ya söhbət etdiyimiz anlar artıq mənə çatışır. Və ən əsası, bu dostluğa görə sənə sadəcə təşəkkür etmək istəyirdim. Sən mənim üçün çox dəyərlisən, çünki günlərimi daha gözəl edirsən, mənimlə gözəl vaxt keçirirsən və bəzən məni hətta güldürürsən.</p>
+
+      <p class="letter-p">Əslində sənə sayt hazırlamaq məcburiyyətində deyildim. Axı mənim varlığım artıq özlüyündə bir hədiyyədir. Amma mən də sənin kimi öz əllərimlə nəsə yarada biləcəyimi göstərmək istəyirdim, çünki sən mənim nümunəmsən.</p>
+
+
+      <p class="letter-p letter-final">Bir daha... Ad günün mübarək, Yaya. ❤️<br>Ümid edirəm ki, bu gün sənə, bu il ərzində məni xoşbəxt etdiyin qədər xoşbəxtlik gətirəcək.</p>
+
+        <p>Səni sevirəm.</p>
+        <p>Sənin ən yaxşı dostun, Alina
+      </div>
+
+      <a href="page8.html" class="back-link">← Bir il, iki axmaq</a>
+    </div>
+  </main>
+
+  <script>
+    // Ouverture de l'enveloppe
+    const envelope = document.getElementById('envelope');
+    const envelopeScene = document.getElementById('envelope-scene');
+    const letterCard = document.getElementById('letter-card');
+    const waxSeal = document.getElementById('wax-seal');
+
+    envelope.addEventListener('click', () => {
+      waxSeal.classList.add('cracked');
+      envelope.classList.add('opening');
+      setTimeout(() => {
+        envelopeScene.classList.add('hidden');
+        letterCard.classList.add('visible');
+      }, 900);
+    });
+
+    // Apparition progressive des paragraphes
+    const paragraphs = document.querySelectorAll('.letter-p, .letter-signature,.letter-final, .letter-divider-bottom');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+    paragraphs.forEach((p) => observer.observe(p));
+
+    // Pétales dorés flottants en fond
+    const floatingContainer = document.getElementById('floating-container');
+    const floatingItems = ['✦', '❤', '✧', '♡', '❁'];
+    for (let i = 0; i < 22; i++) {
+      const item = document.createElement('div');
+      item.className = 'letter-petal';
+      item.textContent = floatingItems[Math.floor(Math.random() * floatingItems.length)];
+      item.style.left = Math.random() * 100 + '%';
+      item.style.animationDuration = (Math.random() * 10 + 12) + 's';
+      item.style.animationDelay = Math.random() * 12 + 's';
+      item.style.fontSize = (Math.random() * 10 + 12) + 'px';
+      floatingContainer.appendChild(item);
+    }
+  </script>
+  <script>localStorage.setItem('visited_page5', 'true');</script>
+</body>
+</html>

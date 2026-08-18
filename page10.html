@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Məni nə qədər tanıyırsan?</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    /* Permet à la page finale d'être plus longue */
+    .message-page {
+      min-height: 100vh;
+      height: auto;
+      overflow-y: auto;
+      padding: 40px 20px;
+      box-sizing: border-box;
+    }
+
+    .quiz-box {
+      height: auto;
+      max-height: none;
+      overflow: visible;
+    }
+
+    #result-screen {
+      height: auto;
+      overflow: visible;
+    }
+
+    /* Petit message après chaque réponse */
+
+    .quiz-feedback {
+      margin-top: 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.6;
+      animation: feedbackAppear 0.35s ease;
+    }
+
+    .feedback-correct {
+      opacity: 0.9;
+    }
+
+    .feedback-wrong {
+      opacity: 0.9;
+    }
+
+    @keyframes feedbackAppear {
+
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+    }
+
+    /* Résultat */
+
+    .quiz-result-msg {
+      margin-bottom: 35px;
+      line-height: 1.7;
+    }
+
+    /* Message final */
+
+    .quiz-final-message {
+      display: block;
+      margin-top: 40px;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.8;
+    }
+
+    .quiz-final-message p {
+      margin-bottom: 18px;
+    }
+
+    .lyrics-note {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* Chanson */
+
+    .final-song {
+      margin-top: 35px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .final-song audio {
+      width: 100%;
+      max-width: 450px;
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+<main class="message-page">
+
+  <div class="message-box quiz-box">
+
+
+    <!-- =========================
+         QUIZ
+    ========================== -->
+
+    <div id="quiz-screen">
+
+      <h2>Məni nə qədər tanıyırsan?</h2>
+
+      <p class="quiz-progress" id="quiz-progress">
+        Sual 1 / 25
+      </p>
+
+      <div
+        class="quiz-question"
+        id="quiz-question">
+      </div>
+
+      <div
+        class="quiz-options"
+        id="quiz-options">
+      </div>
+
+      <p
+        id="answer-feedback"
+        class="quiz-feedback"
+        style="display:none;">
+      </p>
+
+    </div>
+
+
+
+    <!-- =========================
+         RÉSULTAT
+    ========================== -->
+
+    <div id="result-screen" style="display:none;">
+
+      <h2>Nəticə</h2>
+
+      <p
+        class="quiz-score"
+        id="quiz-score-text">
+      </p>
+
+      <p
+        class="quiz-result-msg"
+        id="quiz-result-msg">
+      </p>
+
+
+      <!-- =========================
+           MESSAGE FINAL
+      ========================== -->
+
+      <div class="quiz-final-message">
+
+        <p>
+          Beləliklə, Ziya, bu artıq rəsmi olaraq hədiyyənin sonudur.
+        </p>
+
+        <p>
+          Bu test sayəsində gördüm ki, sən məni düşündüyüm qədər də yaxşı tanımırsan…
+          Amma eybi yox, səni bağışlayıram, çünki sən mənim ən yaxşı dostumsan
+          və hər gün bir-birimizi bir az daha yaxından tanımağa davam edirik.
+        </p>
+
+        <p>
+          Və bu hədiyyəni həqiqətən sona çatdırmaq üçün
+          dostumun köməyi ilə sənə bir mahnı yazdım.
+        </p>
+
+        <p>
+          Ona görə də… qulaqlarına bol şans. 😭
+        </p>
+
+        <p>
+          Ümid edirəm ki, yenə də xoşuna gələr.
+        </p>
+
+        <p>
+          <strong>Happy birthday, my Yaya. ❤️</strong>
+        </p>
+
+      </div>
+      <a href="index.html" class="back-link">← GERI</a>
+
+
+      <!-- =========================
+           CHANSON
+      ========================== -->
+
+    <div class="final-song">
+
+      <audio controls>
+        <source src="audio/chanson-ziya.mp3" type="audio/mpeg">
+        Ton navigateur ne prend pas en charge l'audio.
+      </audio>
+
+    </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+
+
+<script>
+
+
+/* ==========================================
+   QUESTIONS
+========================================== */
+
+const questions = [
+
+  {
+    question: "Mən hansı şəhərdə anadan olmuşam?",
+    options: ["Lons-le-Saunier", "Chambéry", "Lyon"],
+    correctAnswer: "Lons-le-Saunier"
+  },
+
+  {
+    question: "Mən saat neçədə anadan olmuşam?",
+    options: ["09:08", "10:23", "11:18"],
+    correctAnswer: "09:08"
+  },
+
+  {
+    question: "Xəyalımdakı peşə hansıdır?",
+    options: [
+      "Ömrüm boyu Ziyanı bezdirmək",
+      "Pilot",
+      "Mühəndis"
+    ],
+    correctAnswer: "Ömrüm boyu Ziyanı bezdirmək"
+  },
+
+  {
+    question: "Ən sevdiyim fənn hansıdır?",
+    options: ["Riyaziyyat", "Fizika", "İqtisadiyyat"],
+    correctAnswer: "Riyaziyyat"
+  },
+
+  {
+    question: "Türkiyədə ən sevdiyim şəhər hansıdır?",
+    options: ["Çanaqqala", "İstanbul", "Antalya"],
+    correctAnswer: "Çanaqqala"
+  },
+
+  {
+    question: "Atama necə ləqəb qoyuram?",
+    options: ["Papounit", "Papounet", "Papa d'amour"],
+    correctAnswer: "Papounit"
+  },
+
+  {
+    question: "Ən sevdiyim aviaşirkət hansıdır?",
+    options: ["Turkish Airlines", "Emirates", "Delta"],
+    correctAnswer: "Turkish Airlines"
+  },
+
+  {
+    question: "Ən sevdiyim desert hansıdır?",
+    options: ["Tiramisu", "Krep", "Makaron"],
+    correctAnswer: "Tiramisu"
+  },
+
+  {
+    question: "Ən sevdiyim planet hansıdır?",
+    options: ["Saturn", "Yer", "Yupiter"],
+    correctAnswer: "Saturn"
+  },
+
+  {
+    question: "Riyaziyyatdan ortalamam neçədir?",
+    options: ["17,3", "16,4", "17,5"],
+    correctAnswer: "17,3"
+  },
+
+  {
+    question: "Avropada xəyalımdakı ölkə hansıdır?",
+    options: ["İsveçrə", "Norveç", "Almaniya"],
+    correctAnswer: "Norveç"
+  },
+
+  {
+    question: "İbtidai məktəbdə ən yaxşı rəfiqəm kim idi?",
+    options: ["Sara", "Katell", "Jade"],
+    correctAnswer: "Sara"
+  },
+
+  {
+    question: "Telefonumda yalnız üç tətbiq saxlaya bilsəydim, hansıları seçərdim?",
+    options: [
+      "Instagram, TikTok, Spotify",
+      "Instagram, WhatsApp, TikTok",
+      "TikTok, Snapchat, Spotify"
+    ],
+    correctAnswer: "Instagram, TikTok, Spotify"
+  },
+
+  {
+    question: "Yatmazdan əvvəl etdiyim ən son şey nədir?",
+    options: [
+      "TikTok-a baxmaq",
+      "Kitab oxumaq",
+      "Televizora baxmaq"
+    ],
+    correctAnswer: "TikTok-a baxmaq"
+  },
+
+  {
+    question: "Gözlərimin rəngi dəqiq olaraq hansıdır?",
+    options: ["Mavi-yaşıl", "Mavi", "Qəhvəyi"],
+    correctAnswer: "Mavi-yaşıl"
+  },
+
+  {
+    question: "Ən sevdiyim ayaqqabı markası hansıdır?",
+    options: [
+      "Nike",
+      "Adidas",
+      "Heç birinə üstünlük vermirəm"
+    ],
+    correctAnswer: "Nike"
+  },
+
+  {
+    question: "Ən çox hansı sosial şəbəkədən istifadə edirəm?",
+    options: ["TikTok", "Instagram", "Snapchat"],
+    correctAnswer: "TikTok"
+  },
+
+  {
+    question: "Yatağımda neçə yastıq var?",
+    options: ["2", "3", "1"],
+    correctAnswer: "2"
+  },
+
+  {
+    question: "PlayStation-da oynadığım ilk videooyun hansı idi?",
+    options: [
+      "Star Wars Battlefront II",
+      "Minecraft",
+      "LittleBigPlanet 2"
+    ],
+    correctAnswer: "Star Wars Battlefront II"
+  },
+
+  {
+    question: "Ən sevdiyim videooyun hansıdır?",
+    options: ["Minecraft", "Call of Duty", "GTA"],
+    correctAnswer: "Minecraft"
+  },
+
+  {
+    question: "Əsas hesabımı açdığımdan bəri profil şəklimi neçə dəfə dəyişmişəm?",
+    options: ["4", "5", "6"],
+    correctAnswer: "4"
+  },
+
+  {
+    question: "Mənə ilk dəfə Fransa vaxtı ilə saat neçədə yazmısan?",
+    options: ["15:58", "16:12", "14:42"],
+    correctAnswer: "15:58"
+  },
+
+  {
+    question: "Kartof qızartmasını necə yeyirəm?",
+    options: [
+      "Bir-bir",
+      "Bir neçəsini eyni anda"
+    ],
+    correctAnswer: "Bir-bir"
+  },
+
+  {
+    question: "Restorana gedəndə hansı içkini sifariş edirəm?",
+    options: [
+      "Şaftalılı diabolo",
+      "Limonad",
+      "Kola"
+    ],
+    correctAnswer: "Şaftalılı diabolo"
+  },
+
+  {
+    question: "Əgər sabah yalnız bir şəhərə köçə bilsəydim, hansını seçərdim?",
+    options: [
+      "Səninlə eyni şəhəri",
+      "Səndən ən uzaq şəhəri",
+      "Strasburqu"
+    ],
+    correctAnswer: "Səninlə eyni şəhəri"
+  }
+
+];
+
+
+
+/* ==========================================
+   MAUVAISES RÉPONSES 😭
+========================================== */
+
+const wrongMessages = [
+
+  "WTF, Ziya??? Get it together.",
+
+  "Are you sick or something? Do you even know me?",
+
+  "All this time for THIS?",
+
+  "Ziya… I’m disappointed in you.",
+
+  "You already take forever to reply, and ON TOP OF THAT you don’t even know me?",
+
+  "Excuse me???",
+
+  "Who are you and what did you do to Yaya?",
+
+  "I’m just going to pretend I didn’t see that.",
+
+  "Please use your brain.",
+
+  "That was literally OBVIOUS.",
+
+  "Do you actually want to stay my best friend? Make an effort.",
+
+  "3,984 km between us, and apparently your brain is even further away.",
+
+  "I’m taking 10 points off our friendship.",
+
+  "Maybe we were never friends after all.",
+
+  "So I’ve basically been talking to myself for almost a year.",
+
+  "Even a complete stranger would’ve had a better chance.",
+
+  "Yaya… this is embarrassing.",
+
+  "Now I understand why our Spotify compatibility is only 85%.",
+
+  "I have officially stopped believing in this friendship.",
+
+  "Next question. And please try not to embarrass me again."
+
+];
+
+
+
+/* ==========================================
+   BONNES RÉPONSES
+========================================== */
+
+const correctMessages = [
+
+  "Okayyy, you actually know me.",
+
+  "Correct. I’m almost proud of you.",
+
+  "WOW. Your brain is working!",
+
+  "+1 friendship point.",
+
+  "Okay Yaya, not bad.",
+
+  "Correct, Yaya.",
+
+  "Hmm… suspicious. Did you cheat?",
+
+  "Maybe you actually listen to me.",
+
+  "You can keep your best friend title… for now.",
+
+  "Correct. Don’t get too confident though."
+
+];
+
+
+
+/* ==========================================
+   MÉLANGE DES RÉPONSES
+========================================== */
+
+function shuffleArray(array) {
+
+  const arr = [...array];
+
+  for (let i = arr.length - 1; i > 0; i--) {
+
+    const j =
+      Math.floor(Math.random() * (i + 1));
+
+    [arr[i], arr[j]] =
+      [arr[j], arr[i]];
+
+  }
+
+  return arr;
+}
+
+
+questions.forEach(q => {
+
+  q.options =
+    shuffleArray(q.options);
+
+  q.correctIndex =
+    q.options.indexOf(q.correctAnswer);
+
+});
+
+
+
+/* ==========================================
+   VARIABLES
+========================================== */
+
+let current = 0;
+let score = 0;
+
+
+const questionEl =
+  document.getElementById("quiz-question");
+
+const optionsEl =
+  document.getElementById("quiz-options");
+
+const progressEl =
+  document.getElementById("quiz-progress");
+
+const feedbackEl =
+  document.getElementById("answer-feedback");
+
+const quizScreen =
+  document.getElementById("quiz-screen");
+
+const resultScreen =
+  document.getElementById("result-screen");
+
+
+
+/* ==========================================
+   CHARGE QUESTION
+========================================== */
+
+function loadQuestion() {
+
+  const q = questions[current];
+
+
+  questionEl.textContent =
+    q.question;
+
+
+  progressEl.textContent =
+    `Sual ${current + 1} / ${questions.length}`;
+
+
+  optionsEl.innerHTML = "";
+
+
+  feedbackEl.style.display =
+    "none";
+
+  feedbackEl.textContent =
+    "";
+
+  feedbackEl.classList.remove(
+    "feedback-correct",
+    "feedback-wrong"
+  );
+
+
+  q.options.forEach((option, i) => {
+
+    const btn =
+      document.createElement("button");
+
+
+    btn.className =
+      "quiz-option";
+
+
+    btn.textContent =
+      option;
+
+
+    btn.addEventListener(
+      "click",
+      () => selectAnswer(i)
+    );
+
+
+    optionsEl.appendChild(btn);
+
+  });
+
+}
+
+
+
+/* ==========================================
+   RÉPONSE
+========================================== */
+
+function selectAnswer(index) {
+
+  const buttons =
+    document.querySelectorAll(".quiz-option");
+
+  const q =
+    questions[current];
+
+
+  buttons.forEach((btn, i) => {
+
+    btn.disabled = true;
+
+
+    if (i === q.correctIndex) {
+
+      btn.classList.add("correct");
+
+    }
+
+    else if (i === index) {
+
+      btn.classList.add("wrong");
+
+    }
+
+  });
+
+
+
+  /* BONNE RÉPONSE */
+
+  if (index === q.correctIndex) {
+
+    score++;
+
+
+    const randomMessage =
+      correctMessages[
+        Math.floor(
+          Math.random() *
+          correctMessages.length
+        )
+      ];
+
+
+    feedbackEl.textContent =
+      randomMessage;
+
+
+    feedbackEl.classList.add(
+      "feedback-correct"
+    );
+
+  }
+
+
+  /* MAUVAISE RÉPONSE */
+
+  else {
+
+    const randomMessage =
+      wrongMessages[
+        Math.floor(
+          Math.random() *
+          wrongMessages.length
+        )
+      ];
+
+
+    feedbackEl.textContent =
+      randomMessage;
+
+
+    feedbackEl.classList.add(
+      "feedback-wrong"
+    );
+
+  }
+
+
+  feedbackEl.style.display =
+    "block";
+
+
+  /* Temps pour lire le message */
+
+  setTimeout(() => {
+
+    current++;
+
+
+    if (current < questions.length) {
+
+      loadQuestion();
+
+    }
+
+    else {
+
+      showResult();
+
+    }
+
+  }, 1800);
+
+}
+
+
+
+/* ==========================================
+   RÉSULTAT FINAL
+========================================== */
+
+function showResult() {
+
+  quizScreen.style.display =
+    "none";
+
+
+  resultScreen.style.display =
+    "block";
+
+
+  document
+    .getElementById("quiz-score-text")
+    .textContent =
+    `${score} / ${questions.length}`;
+
+
+
+  let message = "";
+
+
+  /* 25 / 25 */
+
+  if (score === 25) {
+
+    message =
+      "25/25??? Okay, this is actually scary. Why do you know me this well? I’m starting to think you know me better than I know myself. Anyway… you can officially keep your best friend title. ❤️";
+
+  }
+
+
+  /* 21 - 24 */
+
+  else if (score >= 21) {
+
+    message =
+      "Okay Yaya, I’m impressed. I didn’t expect you to actually remember that much about me. You made a few mistakes, but I’ll forgive you… this time.";
+
+  }
+
+
+  /* 16 - 20 */
+
+  else if (score >= 16) {
+
+    message =
+      "Not bad, Ziya. You actually know me pretty well… but after all this time, I expected a little better. I’ll let it slide because I’m nice.";
+
+  }
+
+
+  /* 11 - 15 */
+
+  else if (score >= 11) {
+
+    message =
+      "Ziya… we’ve known each other for almost a year. What have you been doing this whole time while I was talking?? At least you got SOME things right.";
+
+  }
+
+
+  /* 6 - 10 */
+
+  else if (score >= 6) {
+
+    message =
+      "WHAT IS THIS SCORE??? Have you been ignoring everything I’ve told you for the past year? I’m seriously reconsidering this friendship right now.";
+
+  }
+
+
+  /* 0 - 5 💀 */
+
+  else {
+
+    message =
+      "Who are you? Because you’re definitely not my Yaya. Almost a year of friendship for THIS score??? Please leave my website immediately.";
+
+  }
+
+
+  document
+    .getElementById("quiz-result-msg")
+    .textContent =
+    message;
+
+
+  /* Remonte au début du résultat */
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
